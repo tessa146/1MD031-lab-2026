@@ -1,4 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Agbalumo&family=Cormorant:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Eater&display=swap');
+
 body {
     font-size: 12pt;
 }
@@ -8,8 +10,9 @@ p {
 }
 
 h1 {
-    font-family: 'Times New Roman', Times, serif;
+    font-family: "Eater";
     font-size: 36pt;
+    color:rgb(201, 82, 255);
 }
 main, header, footer, nav ul {
     max-width: 40rem;
