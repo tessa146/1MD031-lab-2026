@@ -2,17 +2,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Eater&display=swap');
 
 body {
-    font-size: 12pt;
+    font-size: 15pt;
+    font-family: "arial";
 }
 
 p {
-    color: red;
+    color: black;
 }
 
 h1 {
     font-family: "Eater";
     font-size: 36pt;
-    color:rgb(201, 82, 255);
+    color:rgb(255, 0, 114);
 }
 main, header, footer, nav ul {
     max-width: 40rem;
@@ -21,6 +22,7 @@ main, header, footer, nav ul {
 main {
     background-color: bisque;
 }
+
 
 /* nav ul li {
     display: inline-block;
@@ -53,7 +55,7 @@ nav ul {
 
 nav li {
     display: block;
-    background-color: grey;
+    background-color: rgb(200, 198, 198);
     padding: 1em;
 }
 
@@ -64,4 +66,19 @@ nav li {
 .Master {
     color: green;
     font-weight: bold;
+}
+
+.ingredients {
+    #gluten{
+        text-transform: uppercase;
+    }
+    #lactose{
+        text-transform: uppercase;
+    }
+    #eggs{
+        text-transform: uppercase;
+    }
+    #traces{
+        text-transform: uppercase;
+    }
 }
