@@ -22,6 +22,12 @@ main, header, footer, nav ul {
 main {
     background-color: bisque;
 }
+section{
+    #burgers{
+        background-color: black;
+        color: white;
+    }
+}
 
 
 /* nav ul li {
