@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Eater&display=swap');
 
 body {
-    font-size: 15pt;
+    font-size: 12pt;
     font-family: "arial";
 }
 
@@ -72,17 +72,21 @@ nav li {
     #gluten{
         text-transform: uppercase;
         color: red
+        font-size = 15pt;
     }
     #lactose{
         text-transform: uppercase;
         color: red
+        font-size = 15pt;
     }
     #eggs{
         text-transform: uppercase;
         color: red
+        font-size = 15pt;
     }
     #traces{
         text-transform: uppercase;
         color: red
+        font-size = 15pt;
     }
 }
