@@ -68,8 +68,10 @@ nav li {
     font-weight: bold;
 }
 
-div[id]{
+.ingredients{
+    div[id]{
     color: red;
     font-size: 15 pt;
     text-transform:uppercase;
+    }
 }
