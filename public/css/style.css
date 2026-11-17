@@ -22,7 +22,8 @@ main, header, footer, nav ul {
 main {
     background-color: bisque;
 }
-section{
+
+.text{
     #burgers{
         background-color: black;
         color: white;
