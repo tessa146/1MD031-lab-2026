@@ -68,10 +68,8 @@ nav li {
     font-weight: bold;
 }
 
-.ingredients{
-    div[id]{
+.allergens { 
     color: red;
-    font-size: 15 pt;
-    text-transform:uppercase;
-    }
+    font-size: 15pt;
+    font-weight: bold
 }
