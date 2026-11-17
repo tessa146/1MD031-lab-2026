@@ -71,14 +71,18 @@ nav li {
 .ingredients {
     #gluten{
         text-transform: uppercase;
+        color: red
     }
     #lactose{
         text-transform: uppercase;
+        color: red
     }
     #eggs{
         text-transform: uppercase;
+        color: red
     }
     #traces{
         text-transform: uppercase;
+        color: red
     }
 }
