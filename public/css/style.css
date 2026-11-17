@@ -68,25 +68,8 @@ nav li {
     font-weight: bold;
 }
 
-.ingredients {
-    #gluten{
-        text-transform: uppercase;
-        color: red
-        font-size = 15pt;
-    }
-    #lactose{
-        text-transform: uppercase;
-        color: red
-        font-size = 15pt;
-    }
-    #eggs{
-        text-transform: uppercase;
-        color: red
-        font-size = 15pt;
-    }
-    #traces{
-        text-transform: uppercase;
-        color: red
-        font-size = 15pt;
-    }
+div[id]{
+    color: red;
+    font-size: 15 pt;
+    text-transform:uppercase;
 }
