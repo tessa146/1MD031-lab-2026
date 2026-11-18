@@ -15,20 +15,39 @@ h1 {
     font-size: 36pt;
     color:rgb(255, 0, 114);
 }
+h2{
+    text-align: center;
+    padding: 20pt;
+    font-size: 30pt;
+}
+
 main, header, footer, nav ul {
     max-width: 40rem;
     margin: 0 auto 0 auto;
 }
 main {
-    background-color: bisque;
+    background-color: rgb(251, 190, 115);
 }
 
-.text{
-    #burgers{
-        background-color: black;
-        color: white;
-    }
+div, nav{
+    text-align: center;
+    padding: 5pt;
 }
+
+section{
+    border: 5pt, dotted, yellowgreen;
+    margin: 15pt;
+    padding: 10pt;
+}
+
+button{
+    text-align: center;
+}
+
+
+
+
+
 
 
 /* nav ul li {
@@ -55,16 +74,19 @@ header h1 {
 
 nav ul {
     display: grid;
-    grid-template-columns: repeat(auto-fill, 9.25em);
+    grid-template-rows: repeat(auto-fill);
     gap: 1em;
-    padding: 0;
+    padding: 5pt;
+    text-align: left;
 }
 
-nav li {
+
+
+/*nav li {
     display: block;
     background-color: rgb(200, 198, 198);
     padding: 1em;
-}
+}*/
 
 .Very-good {
     color: green;
@@ -77,6 +99,19 @@ nav li {
 
 .allergens { 
     color: red;
-    font-size: 15pt;
     font-weight: bold
+}
+
+button:hover {
+  color: blue;
+}
+
+
+#burgers{
+    background-color: black;
+    color: white;
+}
+
+#information{
+    padding: 50pt;
 }
