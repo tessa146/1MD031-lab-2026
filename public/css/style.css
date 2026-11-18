@@ -6,17 +6,15 @@ body {
     font-family: "arial";
 }
 
-main, footer {
-    max-width: 40rem;
-    margin: 15pt;
+main, section, footer {
+    margin: 20pt;
 }
 
 header{
-
+    text-align: center;
     margin: 15pt;
-    border: 5pt, dotted, yellowgreen;
-    height: 30vh;
-    width: 95%;
+    height: 35vh;
+    width: 96%;
     overflow: hidden;
 
  #background{
@@ -25,16 +23,19 @@ header{
     }
 
     h1 {
+        width: 70vw;
+        text-align: center;
         font-family: "Eater";
         font-size: 36pt;
         color:rgb(255, 0, 114);
         position: absolute;
+        margin-top: -85vh;
+        margin-left: 13vw;
+        
     }
 
    
 }
-
-
 
 
 
@@ -58,6 +59,7 @@ div, nav{
 section{
     border: 5pt, dotted, yellowgreen;
     padding: 10pt;
+    
 }
 
 button{
@@ -72,16 +74,6 @@ button{
     margin: 1em;
 } */
 
-/*header {
-    padding: 50pt 20vw 10pt 20vw;
-    background-image: url("background.png");
-    background-size: cover;
-    overflow: hidden;
-    
-    opacity: 0.7;
-}*/
-
-
 
 nav ul {
     display: grid;
@@ -91,13 +83,35 @@ nav ul {
     text-align: left;
 }
 
+.wrapper {
+     display: grid;
+     grid-gap: 10px;
+ }
 
+.box {
+     background-color: #a7b1f7;
+     color: #000000;
+     border-radius: 5px;
+     padding: 20px;
+     font-size: 110%;
+     border: 3pt, dotted, yellowgreen;
 
-/*nav li {
-    display: block;
-    background-color: rgb(200, 198, 198);
-    padding: 1em;
-}*/
+}
+
+ .a {
+     grid-column: 1;
+ }
+ .b {
+     grid-column: 2 ;
+ }
+ .c {
+     grid-column: 3 ;
+ }
+ 
+
+ 
+ 
+ 
 
 .Very-good {
     color: green;
