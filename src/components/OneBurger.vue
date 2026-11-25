@@ -1,6 +1,6 @@
 <template>
   <div>
-    {{ burger.name }} {{ burger.kCal }}
+    {{ burger.name }}:  {{ burger.kCal }} kcal
   </div>
 </template>
 

@@ -1,4 +1,4 @@
-<template>
+<template>  
 <div>
     <div>
     <h1>Burgers</h1>
@@ -10,6 +10,7 @@
     click here
     </div>
 </div>
+
 </template>
 
 <script>
@@ -18,6 +19,22 @@ import io from 'socket.io-client'
 
 const socket = io("localhost:3000");
 
+function MenuItem(name, img_url, kcal, gluten, lactose){
+  this.name = name;
+  this.img_url = img_url;
+  this.kcal = kcal;
+  this.gluten = gluten;
+  this.lactose = lactose;
+
+  return this.name + this.img_url + this.kcal + this.gluten + this.lactose;
+};
+
+const burgers = [new MenuItem("Classic burger", "1MD031-lab-2026/burgerdudes.jpeg", 500, true, true),
+                new MenuItem("Chicken burger", "1MD031-lab-2026/chicken burger.avif", 400, true, true),
+                new MenuItem("MEGA burger", "1MD031-lab-2026/mega burger.jpeg", 10000, true, true)
+    ];
+
+
 export default {
   name: 'HomeView',
   components: {
@@ -25,10 +42,7 @@ export default {
   },
   data: function () {
     return {
-      burgers: [ {name: "small burger", kCal: 250},
-                 {name: "standard burger", kCal: 450},
-                 {name: "large burger", kCal: 850}
-               ]
+      burgers
     }
   },
   methods: {
