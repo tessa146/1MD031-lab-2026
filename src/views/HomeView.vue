@@ -5,90 +5,18 @@
         <h1>Välkommen till Burger Online</h1>
     </header>
 
-    <section id="burgers">  
+
+    <section id="menuSection">  
     <nav>
         <h2> 
             Välj din burgare! 
         </h2>
-        
-    <div class="wrapper">
-
-      <div class="box a">
-
-        <h3> Classic Burger </h3>
-        <img src="/Users/tessa/Desktop/VScode/1MD031-lab-2026/pictures/burgerdudes.jpeg" alt="classic burger" width=200 height="200" title="Classic burger">
-        
-          <div> 
-            <br> Våran klassiska burgare innehållandes: <br> <br>           
-            
-              <ul>
-                <li>Bröd från svenskt korn, innehåller <span class="allergens"> Gluten </span>, <br>
-                    glutenfritt bröd: +15 kr <br>
-                    kan innehålla spår av <span class="allergens">Nötter och Soja</span> </li>
-
-                <li>Ost från österikiska frigående får, innehåller <span class="allergens">Laktos</span></li>
-
-                <li>110% bästaste nötköttet, innehåller även <span class="allergens"> Ägg</span> <br>
-                    och potatisstärkelse</li>
-
-                <li>Grönsaker: Inga grönsaker, endast manlighet</li>
-
-              </ul>
-            
-          </div>
-      </div>
-
-      <div class="box b">
-
-        <h3> Chicken Burger </h3>
-        <img src="/Users/tessa/Desktop/VScode/1MD031-lab-2026/pictures/chicken burger.avif" alt="chicken burger" width="200" height="200" title="Chicken Burger">
-
-          <div> Krispigaste online kycklingburgare <br>
-            utnämnd årets krispburgare 2026 av krispmyndigheten. Innehåller:
-
-            
-              <ul>
-                <li>Bröd: Krispigt och grilljerat, innehåller <span class="allergens">Gluten</span>, <br> 
-                    glutenfritt bröd: +15 kr <br>
-                    kan innehålla spår av <span class="allergens">Nötter, Ägg och Soja</span></li>
-
-                <li>Ost från Frankrike, krämig och krispig innehåller <span class="allergens">Laktos</span></li>
-
-                <li>100% frigående kyckling, ekologisk och väldigt krispig</li>
-
-                <li>Grönsaker: Krisplök, Krispig tomat och Krispsallad</li>
-              </ul>
-            
-          </div>
-        
-      </div>
-
-      <div class="box c">
-        <h3> MEGA Burger </h3>
-        <img src="/Users/tessa/Desktop/VScode/1MD031-lab-2026/pictures/mega burger.jpeg" alt="mega burger" width="200" height="200" title="MEGA burger">
-          <div> Våran största och läskigaste burgare <br>
-            spännande överraskning om du inte orkar äta upp!! Innehåller:
-
-            
-              <ul>
-                <li>Läskigt bröd med chiliöverraskning, innehåller <span class="allergens">Gluten</span> <br>
-                    glutenfritt bröd: +15 kr (och +30 chiliöverraskning) <br>
-                    kan innehålla spår av <span class="allergens">Nötter och Soja</span></li>
-
-                <li>Ost från österikiska frigående får, innehåller <span class="allergens">Laktos</span></li>
-
-                <li>100% frigående kyckling, ekologisk <br>
-                    väldigt krispig och oväntad läskig överraskning </li>
-
-                <li>Läskig coleslaw!</li>
-
-              </ul>
-            
-          </div>
-            </div>
-        
-      </div>
-          
+    
+    <div class="wrapper">  
+    <Burger v-for="burger in menu"
+            v-bind:burger="burger" 
+            v-bind:key="burger.name"/>    
+    </div>
     </nav>
     </section>
 
@@ -163,33 +91,39 @@
             Submit order
     </button>
 
+
+
     <footer> <!-- copyright --> 
         <hr>
         <p>Copyright &copy; 2026 BurgerOnline</p>
     </footer>
-   
+
+
+
 
 </template>
 
 <script>
+import menu from '../assets/menu.json'
 import Burger from '../components/OneBurger.vue'
 import io from 'socket.io-client'
 
 const socket = io("localhost:3000");
 
-function MenuItem(name, img_url, kcal, gluten, lactose){
+function MenuItem(name, img_url, kcal, gluten, lactose, description){
   this.name = name;
   this.img_url = img_url;
   this.kcal = kcal;
   this.gluten = gluten;
   this.lactose = lactose;
+  this.description = description;
 
-  return this.name + this.img_url + this.kcal + this.gluten + this.lactose;
+  return this;
 };
 
-const burgers = [new MenuItem("Classic burger", "1MD031-lab-2026/burgerdudes.jpeg", 500, true, true),
-                new MenuItem("Chicken burger", "1MD031-lab-2026/chicken burger.avif", 400, true, true),
-                new MenuItem("MEGA burger", "1MD031-lab-2026/mega burger.jpeg", 10000, true, true)
+const burgers = [new MenuItem("Classic burger", "pictures/burgerdudes.jpeg", 500, true, true, "Vår klassiska burgare"),
+                new MenuItem("Chicken burger", "pictures/chicken burger.avif", 400, true, true, "Krispigaste online kycklingburgare 2026"),
+                new MenuItem("MEGA burger", "pictures/mega burger.jpeg", 10000, true, true, "Våran största burgare med spännande chiliöverraskning om du inte orkar äta upp")
     ];
 
 
@@ -232,18 +166,18 @@ body {
     font-family: "arial";
 }
 
-main, section, footer {
-    margin: 20pt;
+p {
+    color: black;
+    text-align: start;
 }
 
 header{
     text-align: center;
-    margin: 15pt;
     height: 35vh;
     width: 96%;
     overflow: hidden;
 
- #background{
+    #background{
         width: 100%;
         opacity: 0.7; 
     }
@@ -258,12 +192,8 @@ header{
         margin-top: -85vh;
         margin-left: 13vw;
         
-    }
-
-   
+    }  
 }
-
-
 
 h2{
     text-align: center;
@@ -271,22 +201,17 @@ h2{
     font-size: 30pt;
 }
 
-
-p {
-    color: black;
-    text-align: start;
-}
-
-div, nav{
-    text-align: center;
-    padding: 5pt;
-}
-
-
 section{
     border: 5pt, dotted, yellowgreen;
     padding: 10pt;
+    margin: 2%;
     
+}
+
+
+nav{
+    text-align: center;
+    padding: 5pt;
 }
 
 button{
@@ -294,64 +219,34 @@ button{
     
 }
 
-/* nav ul li {
-    display: inline-block;
-    background-color: grey;
-    padding: 1em;
-    margin: 1em;
-} */
-
-
 nav ul {
-    display: grid;
-    grid-template-rows: repeat(auto-fill);
     gap: 1em;
     padding: 5pt;
     text-align: left;
 }
 
+
+/* style by class */
+
 .wrapper {
      display: grid;
+     grid-template-columns: 33% 33% 33%;
      grid-gap: 10px;
-
- }
+}
 
 .box {
      background-color: #a7b1f7;
      color: #000000;
-     border-radius: 5px;
+
      padding: 20px;
+     margin: 3%;
      font-size: 110%;
      border: 3pt, dotted, yellowgreen;
-     flex-direction: row;
 
-}
-  
-.a {
-     grid-column: 1;
- }
- .b {
-     grid-column: 2;
- }
- .c {
-     grid-column: 3;
- }
-
- 
- 
-
- 
- 
- 
-
-.Very-good {
-    color: green;
+     grid-column-end: span 1;
 }
 
-.Master {
-    color: green;
-    font-weight: bold;
-}
+/* style by id */
 
 .allergens { 
     color: red;
@@ -362,8 +257,7 @@ button:hover {
   color: blue;
 }
 
-
-#burgers{
+#menuSection{
     background-color: black;
     color: white;
 }

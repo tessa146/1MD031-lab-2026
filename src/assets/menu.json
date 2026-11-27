@@ -1,0 +1,29 @@
+
+[
+    {
+        "name": "Classic burger",
+        "description": "Vår klassiska burgare med bröd från svenskt korn och ost från österikiska frigående får, inga grönsaker",
+        "kcal": 500,
+        "lactose": true,
+        "gluten": true,
+        "img_url": "pictures/burgerdudes.jpeg"
+    },
+
+    {
+        "name": "Chicken burger",
+        "description": "Krispigaste online kycklingburgaren, utnämnd årets krispburgare 2026 av krispmyndighetern med krispig ost från frankrike och krispgriljerat bröd",
+        "kcal": 400,
+        "lactose": true,
+        "gluten": true,
+        "img_url": "pictures/chicken burger.avif" 
+    },
+
+    {
+        "name": "MEGAburger",
+        "description": "Våran största och läskigaste burgare, med oväntat läskigt bröd och överraskande coleslaw. Läskig överraskning om du inte orkar äta upp!",
+        "kcal": 10000,
+        "lactose": true,
+        "gluten": true,
+        "img_url": "pictures/mega burger.jpeg"
+    }
+]

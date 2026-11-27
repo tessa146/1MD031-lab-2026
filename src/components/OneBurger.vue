@@ -1,35 +1,31 @@
 <template>
-<div class="wrapper">
-  <div class="box a">
 
-    <h3> Classic Burger </h3>
+<div class="box">
+    
+  <h3> {{ burger.name }} </h3>
 
-    <img src="/Users/tessa/Desktop/VScode/1MD031-lab-2026/pictures/burgerdudes.jpeg" alt="classic burger" width=200 height="200" title="Classic burger">
+    <img v-bind:src="burger.img_url" width=200 height="200">
         
       <div> 
-        <br> Våran klassiska burgare innehållandes: <br> <br>           
+        {{ burger.description }} 
             
             <ul>
-              <li>Bröd från svenskt korn, innehåller <span class="allergens"> Gluten </span>, <br>
-                  glutenfritt bröd: +15 kr <br>
-                  kan innehålla spår av <span class="allergens">Nötter och Soja</span> </li>
+              <li>
+                {{ burger.kcal }} kcal
+              </li>
 
-              <li>Ost från österikiska frigående får, innehåller <span class="allergens">Laktos</span></li>
+              <li v-if="burger.gluten">
+                Innehåller <span class="allergens">Gluten</span>, glutenfritt bröd: +15 kr
+              </li>
 
-              <li>110% bästaste nötköttet, innehåller även <span class="allergens"> Ägg</span> <br>
-                    och potatisstärkelse</li>
-
-              <li>Grönsaker: Inga grönsaker, endast manlighet</li>
+              <li v-if="burger.lactose">
+                Innehåller <span class="allergens">Laktos</span>
+              </li>
 
             </ul>
             
-        </div>
-    </div>
-  </div>
-
-  <div>
-    {{ burger.name }}:  {{ burger.kcal }} kcal
-  </div>
+      </div>      
+</div>  
 </template>
 
 
