@@ -24,17 +24,47 @@
 
             </ul>
             
-      </div>      
+      </div>  
+      <div class="modifyOrder">
+        <button v-on:click=increaseOrder()>
+            +
+        </button>
+        
+        <p> {{ amountOrdered }} </p>
+
+         <button v-on:click=decreaseOrder()>
+            -
+        </button>
+    </div>
 </div>  
 </template>
 
 
 <script>
+
 export default {
   name: 'OneBurger',
   props: {
     burger: Object
+  },
+  data: function () {
+  return {
+    amountOrdered: 0,
   }
+},
+
+methods: {
+  increaseOrder: function() {
+  amountOrdered ++;
+  console.log("hej");
+},
+
+decreaseOrder: function(){
+  if (amountOrdered > 0){
+    amountOrdered --;
+    }
+  }
+}
 }
 </script>
 

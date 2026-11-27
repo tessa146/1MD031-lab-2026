@@ -27,28 +27,28 @@
         <form>
         <p>
             <label for="name">Name</label><br>
-            <input type="text" id="name" name="name" required="required" placeholder="Name">
+            <input v-model="name" type="text" id="name" required="required" placeholder="Name">
         </p>
         
         <p>
             <label for="email">E-mail</label><br>
-            <input type="email" id="email" name="email" required="required" placeholder="E-mail address">
+            <input v-model="email" type="email" id="email" required="required" placeholder="E-mail address">
         </p>
 
         <p>
             <label for="address">Street</label><br>
-            <input type="text" id="address" name="address" required="required" placeholder="Street">
+            <input v-model="adress" type="text" id="address" required="required" placeholder="Street">
         </p>
 
         <p>
             <label for="housenumber">House number</label><br>
-            <input type="number" id="housenumber" name="housenumber" required="required" placeholder="House number">
+            <input v-model="housenumber" type="number" id="housenumber" required="required" placeholder="House number">
         </p>
 
         <p>
             <label for="payment_method">Payment Method</label><br>
-            <select id="payment_method" name="payment_method">
-                <option select="selected">Credit Card</option>
+            <select v-model="payment_method" id="payment_method">
+                <option>Credit Card</option>
                 <option>Debit Card</option>
                 <option>Apple Pay</option>
             </select>
@@ -57,28 +57,28 @@
 
         <p>
             <label for="Female">Female</label><br>
-            <input type="radio" id="female" name="gender" value="female">
+            <input v-model="gender" type="radio" id="female" value="female">
         </p>
         
         <p>
             <label for="Male">Male</label><br>
-            <input type="radio" id="male" name="gender" value="male">
+            <input v-model="gender" type="radio" id="male" value="male">
         </p>
 
           <p>
             <label for="other">Other</label><br>
-            <input type="radio" id="other" name="gender" value="other">
+            <input v-model="gender" type="radio" id="other" value="other">
         </p>
 
         <p>
             <label for="wish not to disclose">Wish not to disclose</label><br>
-            <input type="radio" id="wish not to disclose" name="gender" value="prefer_not_to_say" checked="checked">
+            <input v-model="gender" type="radio" id="wish not to disclose" value="prefer_not_to_say" checked="checked">
         </p>
 
         
 
         <p>
-            <textarea id="comments" name="comments" rows="4" cols="50" placeholder="Comments" maxlength="500"></textarea>
+            <textarea v-model="comments" id="comments" rows="10" cols="50" placeholder="Comments" maxlength="500"></textarea>
         </p>    
 
         
@@ -86,7 +86,7 @@
 
     </section>
 
-    <button type="submit">
+    <button v-on:click=buttonEvent() type="submit">
         <img src="/Users/tessa/Desktop/VScode/1MD031-lab-2026/pictures/send.jpeg" width="20">
             Submit order
     </button>
@@ -121,10 +121,7 @@ function MenuItem(name, img_url, kcal, gluten, lactose, description){
   return this;
 };
 
-const burgers = [new MenuItem("Classic burger", "pictures/burgerdudes.jpeg", 500, true, true, "Vår klassiska burgare"),
-                new MenuItem("Chicken burger", "pictures/chicken burger.avif", 400, true, true, "Krispigaste online kycklingburgare 2026"),
-                new MenuItem("MEGA burger", "pictures/mega burger.jpeg", 10000, true, true, "Våran största burgare med spännande chiliöverraskning om du inte orkar äta upp")
-    ];
+
 
 
 export default {
@@ -134,7 +131,14 @@ export default {
   },
   data: function () {
     return {
-      burgers
+      menu,
+      name: "",
+      email: "",
+      adress: "",
+      housenumber: "",
+      payment_method: "Credit Card",
+      gender: "",
+      comments: ""
     }
   },
   methods: {
@@ -150,9 +154,18 @@ export default {
                                 orderItems: ["Beans", "Curry"]
                               }
                  );
+    },
+    buttonEvent: function() {
+        console.log("name: " + this.name);
+        console.log("email: " + this.email);
+        console.log("adress: " + this.adress);
+        console.log("housenumber: " + this.housenumber);
+        console.log("payment method: " + this.payment_method);
+        console.log("gender: " + this.gender);
+        console.log("comments: " + this.comments);
     }
   }
-}
+  }
 </script>
 
 
@@ -197,13 +210,13 @@ header{
 
 h2{
     text-align: center;
-    padding: 20pt;
+    padding: 2%;
     font-size: 30pt;
 }
 
 section{
     border: 5pt, dotted, yellowgreen;
-    padding: 10pt;
+    padding: 0%;
     margin: 2%;
     
 }
@@ -215,7 +228,7 @@ nav{
 }
 
 button{
-    margin: 15pt 0pt 30pt 100pt;
+    margin: 0% 0% 1.5% 3%;
     
 }
 
@@ -263,6 +276,17 @@ button:hover {
 }
 
 #information{
-    padding: 50pt;
+    h2{
+    text-align: start;
+    font-size: 2em;
+}
+
+p {
+    color: black;
+    text-align: start;
+    padding: 0% 0% 0% 2%;
+}
+
+
 }
 </style>
