@@ -91,10 +91,14 @@
             Submit order
     </button>
 
+    <div id="map" v-on:click="addOrder">
+    click here </div>
+
     <footer> <!-- copyright --> 
         <hr>
         <p>Copyright &copy; 2026 BurgerOnline</p>
     </footer>
+
 
 
 
@@ -119,10 +123,7 @@ function MenuItem(name, img_url, kcal, gluten, lactose, description){
   return this;
 };
 
-function addToOrder(event){
-    this.order[event.name] = event.amount;
-    console.log(event.name + event.amount);
-}
+
 
 
 
@@ -167,6 +168,11 @@ export default {
         console.log("payment method: " + this.payment_method);
         console.log("gender: " + this.gender);
         console.log("comments: " + this.comments);
+    },
+    
+    addToOrder: function(event){
+        this.order[event.name] = event.amount;
+        console.log(this.order);
     }
   }
   }
@@ -186,7 +192,10 @@ body {
 p {
     color: black;
     text-align: start;
+    padding: 0% 0% 0% 2%;
 }
+
+
 
 header{
     text-align: center;
@@ -253,6 +262,7 @@ nav ul {
 
 
 
+
 /* style by id */
 
 .allergens { 
@@ -273,14 +283,12 @@ button:hover {
     h2{
     text-align: start;
     font-size: 2em;
-}
+}}
 
-p {
-    color: black;
-    text-align: start;
-    padding: 0% 0% 0% 2%;
-}
-
-
+#map{
+    background-color: red;
+    height: 300px;
+    width: 300px;
+    text-align: center;
 }
 </style>

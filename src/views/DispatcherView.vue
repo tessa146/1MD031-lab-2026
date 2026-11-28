@@ -13,7 +13,9 @@
       </div>
     </div>
   </template>
-  <script>
+
+
+<script>
   import io from 'socket.io-client'
   const socket = io("localhost:3000");
   
@@ -27,6 +29,7 @@
     created: function () {
       socket.on('currentQueue', data =>
         this.orders = data.orders);
+        console.log(this.orders);
     },
     methods: {
       clearQueue: function () {
@@ -38,8 +41,10 @@
       }
     }
   }
-  </script>
-  <style>
+  
+</script>
+  
+<style>
   #orderList {
     top:1em;
     left:1em;
