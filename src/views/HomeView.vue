@@ -15,11 +15,11 @@
     <div class="wrapper">  
     <Burger v-for="burger in menu"
             v-bind:burger="burger" 
-            v-bind:key="burger.name"/>    
+            v-bind:key="burger.name"
+            v-on:orderModified="addToOrder($event)"/>    
     </div>
     </nav>
     </section>
-
 
     <section id="information"> 
         <h2> Fyll i dina uppgifter! </h2>
@@ -91,8 +91,6 @@
             Submit order
     </button>
 
-
-
     <footer> <!-- copyright --> 
         <hr>
         <p>Copyright &copy; 2026 BurgerOnline</p>
@@ -121,6 +119,11 @@ function MenuItem(name, img_url, kcal, gluten, lactose, description){
   return this;
 };
 
+function addToOrder(event){
+    this.order[event.name] = event.amount;
+    console.log(event.name + event.amount);
+}
+
 
 
 
@@ -132,6 +135,7 @@ export default {
   data: function () {
     return {
       menu,
+      order: [],
       name: "",
       email: "",
       adress: "",
@@ -247,17 +251,7 @@ nav ul {
      grid-gap: 10px;
 }
 
-.box {
-     background-color: #a7b1f7;
-     color: #000000;
 
-     padding: 20px;
-     margin: 3%;
-     font-size: 110%;
-     border: 3pt, dotted, yellowgreen;
-
-     grid-column-end: span 1;
-}
 
 /* style by id */
 

@@ -26,15 +26,16 @@
             
       </div>  
       <div class="modifyOrder">
-        <button v-on:click=increaseOrder()>
-            +
+        <button v-on:click=decreaseOrder()>
+            -
         </button>
         
         <p> {{ amountOrdered }} </p>
 
-         <button v-on:click=decreaseOrder()>
-            -
+        <button v-on:click=increaseOrder()>
+            +
         </button>
+         
     </div>
 </div>  
 </template>
@@ -55,13 +56,14 @@ export default {
 
 methods: {
   increaseOrder: function() {
-  amountOrdered ++;
-  console.log("hej");
+    this.amountOrdered++;
+    this.$emit("orderModified", {name: this.burger.name, amount: this.amountOrdered});
 },
 
 decreaseOrder: function(){
-  if (amountOrdered > 0){
-    amountOrdered --;
+    if (this.amountOrdered > 0){
+      this.amountOrdered--;
+      this.$emit("orderModified", {name: this.burger.name, amount: this.amountOrdered});
     }
   }
 }
@@ -72,34 +74,40 @@ decreaseOrder: function(){
 <style scoped>
 
 div{
-    text-align: center;
     padding: 5pt;
 }
 
 ul {
     display: grid;
-    grid-template-rows: repeat(auto-fill);
-    gap: 1em;
-    padding: 5pt;
-    text-align: left;
 }
 
-.wrapper {
-     display: grid;
-     grid-gap: 10px;
- }
+
 
 .box {
      background-color: #a7b1f7;
      color: #000000;
      border-radius: 5px;
-     padding: 20px;
+     padding: 5%;
+     margin: 5%;
      font-size: 110%;
      border: 3pt, dotted, yellowgreen;
 
 }
 
- .a {
-     grid-column: 1;
- }
+button{
+  background-color: aquamarine;
+  padding: 1%;
+  height: 7%;
+  width: 6%;
+  margin: 3%;
+  
+}
+
+.modifyOrder{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  
+}
+
 </style>
