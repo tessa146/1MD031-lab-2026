@@ -22,31 +22,25 @@
     </section>
 
     <section id="information"> 
-        <h2> Fyll i dina uppgifter! </h2>
-
+        
+       <div class="form">
+        
+        <div>
+        
+            <h2> Fyll i dina uppgifter! </h2>
         <form>
         <p>
-            <label for="name">Name</label><br>
-            <input v-model="name" type="text" id="name" required="required" placeholder="Name">
+            <label for="name">Namn</label><br>
+            <input v-model="name" type="text" id="name" required="required" placeholder="Namn">
         </p>
         
         <p>
             <label for="email">E-mail</label><br>
-            <input v-model="email" type="email" id="email" required="required" placeholder="E-mail address">
+            <input v-model="email" type="email" id="email" required="required" placeholder="E-mail adress">
         </p>
 
         <p>
-            <label for="address">Street</label><br>
-            <input v-model="adress" type="text" id="address" required="required" placeholder="Street">
-        </p>
-
-        <p>
-            <label for="housenumber">House number</label><br>
-            <input v-model="housenumber" type="number" id="housenumber" required="required" placeholder="House number">
-        </p>
-
-        <p>
-            <label for="payment_method">Payment Method</label><br>
+            <label for="payment_method">Betalningsmetod</label><br>
             <select v-model="payment_method" id="payment_method">
                 <option>Credit Card</option>
                 <option>Debit Card</option>
@@ -56,33 +50,46 @@
 
 
         <p>
-            <label for="Female">Female</label><br>
+            <label for="Female">Kvinna</label><br>
             <input v-model="gender" type="radio" id="female" value="female">
         </p>
         
         <p>
-            <label for="Male">Male</label><br>
+            <label for="Male">Man</label><br>
             <input v-model="gender" type="radio" id="male" value="male">
         </p>
 
           <p>
-            <label for="other">Other</label><br>
+            <label for="other">Annat</label><br>
             <input v-model="gender" type="radio" id="other" value="other">
         </p>
 
         <p>
-            <label for="wish not to disclose">Wish not to disclose</label><br>
+            <label for="wish not to disclose">Vill inte ange</label><br>
             <input v-model="gender" type="radio" id="wish not to disclose" value="prefer_not_to_say" checked="checked">
         </p>
 
         
 
         <p>
-            <textarea v-model="comments" id="comments" rows="10" cols="50" placeholder="Comments" maxlength="500"></textarea>
+            <textarea v-model="comments" id="comments" rows="10" cols="50" placeholder="Kommentarer" maxlength="500"></textarea>
         </p>    
 
-        
         </form>
+        </div>
+
+        <div v-on:click="setLocation">
+            <h2> Var ska vi leverera din beställning? </h2> 
+
+            <div id="map">
+            <img src="/Users/tessa/Desktop/VScode/1MD031-lab-2026/pictures/polacks.jpg">
+            <div v-bind:style="{left: location.x + 'px', top: location.y + 'px', position: 'absolute'}"> T </div>
+            </div>
+
+            
+
+        </div>
+     </div>
 
     </section>
 
@@ -91,8 +98,7 @@
             Submit order
     </button>
 
-    <div id="map" v-on:click="addOrder">
-    click here </div>
+    
 
     <footer> <!-- copyright --> 
         <hr>
@@ -139,11 +145,10 @@ export default {
       order: [],
       name: "",
       email: "",
-      adress: "",
-      housenumber: "",
       payment_method: "Credit Card",
       gender: "",
-      comments: ""
+      comments: "",
+      location: { x: 0, y: 0},
     }
   },
   methods: {
@@ -153,21 +158,35 @@ export default {
     addOrder: function (event) {
       var offset = {x: event.currentTarget.getBoundingClientRect().left,
                     y: event.currentTarget.getBoundingClientRect().top};
+    this.location.x = event.offsetX -2; // mouse click coords relative to the target element
+    this.location.y = event.offsetY -2; //-2 should account for size of the T
+    
       socket.emit("addOrder", { orderId: this.getOrderNumber(),
-                                details: { x: event.clientX - 10 - offset.x,
-                                           y: event.clientY - 10 - offset.y },
+                                details: { x: this.location.x, //matching coords exactly to location on map
+                                           y: this.location.y },
                                 orderItems: ["Beans", "Curry"]
                               }
                  );
     },
+
+    setLocation: function(event){
+        this.location.x = event.offsetX -2; // mouse click coords relative to the target element
+        this.location.y = event.offsetY -2; 
+    },
     buttonEvent: function() {
         console.log("name: " + this.name);
         console.log("email: " + this.email);
-        console.log("adress: " + this.adress);
-        console.log("housenumber: " + this.housenumber);
         console.log("payment method: " + this.payment_method);
         console.log("gender: " + this.gender);
         console.log("comments: " + this.comments);
+         
+        socket.emit("addOrder", { orderId: this.getOrderNumber(),
+                                details: { x: this.location.x, //matching coords exactly to location on map
+                                           y: this.location.y },
+                                orderItems: ["Beans", "Curry"]
+                              }
+                 );
+        
     },
     
     addToOrder: function(event){
@@ -260,10 +279,11 @@ nav ul {
      grid-gap: 10px;
 }
 
-
-
-
-/* style by id */
+.form {
+    display: grid;
+     grid-template-columns: 50% 50%;
+     grid-gap: 10px;
+}
 
 .allergens { 
     color: red;
@@ -273,6 +293,8 @@ nav ul {
 button:hover {
   color: blue;
 }
+
+/* style by id */
 
 #menuSection{
     background-color: black;
@@ -286,9 +308,11 @@ button:hover {
 }}
 
 #map{
-    background-color: red;
-    height: 300px;
-    width: 300px;
     text-align: center;
+    width: 90%;
+    height: 70vh;
+    overflow: scroll;
+    position: relative;
 }
+
 </style>
