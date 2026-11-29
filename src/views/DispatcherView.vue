@@ -7,7 +7,10 @@
         <button v-on:click="clearQueue">Clear Queue</button>
       </div>
       <div id="dots">
-          <div v-for="(order, key) in orders" v-bind:style="{ left: order.details.x + 'px', top: order.details.y + 'px'}" v-bind:key="'dots' + key">
+          <div v-for="(order, key) in orders" 
+          v-bind:style="{ left: order.details.x + 'px', 
+                          top: order.details.y + 'px'}" 
+          v-bind:key="'dots' + key">
             {{ key }}
           </div>
       </div>
@@ -29,7 +32,6 @@
     created: function () {
       socket.on('currentQueue', data =>
         this.orders = data.orders);
-        console.log(this.orders);
     },
     methods: {
       clearQueue: function () {
@@ -62,7 +64,7 @@
     width:1920px;
     height: 1078px;
     cursor: crosshair;
-    background-image: url('/img/polacks.jpg');
+    background-image: url('/Users/tessa/Desktop/VScode/1MD031-lab-2026/pictures/polacks.jpg');
   }
   
   #dots div {
