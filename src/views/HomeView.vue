@@ -179,11 +179,12 @@ export default {
         console.log("payment method: " + this.payment_method);
         console.log("gender: " + this.gender);
         console.log("comments: " + this.comments);
+        console.log(this.order);
          
         socket.emit("addOrder", { orderId: this.getOrderNumber(),
                                 details: { x: this.location.x, //matching coords exactly to location on map
                                            y: this.location.y },
-                                orderItems: ["Beans", "Curry"]
+                                orderItems: this.order,
                               }
                  );
         
