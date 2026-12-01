@@ -1,7 +1,7 @@
 <template>  
 
     <header> 
-        <img src="/Users/tessa/Desktop/VScode/1MD031-lab-2026/pictures/background.png" id="background">
+        <img src="/pictures/background.png" id="background">
         <h1>Välkommen till Burger Online</h1>
     </header>
 
@@ -51,22 +51,22 @@
 
         <p>
             <label for="Female">Kvinna</label><br>
-            <input v-model="gender" type="radio" id="female" value="female">
+            <input v-model="gender" type="radio" id="female" value="Female">
         </p>
         
         <p>
             <label for="Male">Man</label><br>
-            <input v-model="gender" type="radio" id="male" value="male">
+            <input v-model="gender" type="radio" id="male" value="Male">
         </p>
 
           <p>
             <label for="other">Annat</label><br>
-            <input v-model="gender" type="radio" id="other" value="other">
+            <input v-model="gender" type="radio" id="other" value="Other">
         </p>
 
         <p>
             <label for="wish not to disclose">Vill inte ange</label><br>
-            <input v-model="gender" type="radio" id="wish not to disclose" value="prefer_not_to_say" checked="checked">
+            <input v-model="gender" type="radio" id="wish not to disclose" value="Prefer not to say" checked="checked">
         </p>
 
         
@@ -82,7 +82,7 @@
             <h2> Var ska vi leverera din beställning? </h2> 
 
             <div id="map">
-            <img src="/Users/tessa/Desktop/VScode/1MD031-lab-2026/pictures/polacks.jpg">
+            <img src="/pictures/polacks.jpg">
             <div v-bind:style="{left: location.x + 'px', top: location.y + 'px', position: 'absolute'}"> T </div>
             </div>
 
@@ -94,7 +94,7 @@
     </section>
 
     <button v-on:click=buttonEvent() type="submit">
-        <img src="/Users/tessa/Desktop/VScode/1MD031-lab-2026/pictures/send.jpeg" width="20">
+        <img src="/pictures/send.jpeg" width="20">
             Submit order
     </button>
 
@@ -142,7 +142,7 @@ export default {
   data: function () {
     return {
       menu,
-      order: [],
+      order: {},
       name: "",
       email: "",
       payment_method: "Credit Card",
@@ -183,8 +183,13 @@ export default {
          
         socket.emit("addOrder", { orderId: this.getOrderNumber(),
                                 details: { x: this.location.x, //matching coords exactly to location on map
-                                           y: this.location.y },
-                                orderItems: this.order,
+                                            y: this.location.y, 
+                                            name: this.name,
+                                            email: this.email,
+                                            payment_method: this.payment_method,
+                                            gender: this.gender,
+                                            comments: this.comments},
+                                orderItems: this.order
                               }
                  );
         

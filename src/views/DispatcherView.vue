@@ -1,8 +1,19 @@
 <template>
     <div id="orders">
       <div id="orderList">
-        <div v-for="(order, key) in orders" v-bind:key="'order'+key">
-          #{{ key }}: {{ order.order}}
+        <div v-for="(order, key) in orders" v-bind:key="'order'+key" id="one_order" >
+          #{{ key }}: 
+          
+            <p v-for="(item, key) in order.orderItems" > 
+              <p v-if="(item > 0)"> {{ key }}: {{ item }} </p> </p>
+
+            <p id="details">  ({{ order.details.name }}, {{ order.details.email }}, 
+              {{ order.details.gender }}, {{ order.details.payment_method }}) <br>
+            Additional comments: {{ order.details.comments }} </p>
+             
+          
+          
+          
         </div>
         <button v-on:click="clearQueue">Clear Queue</button>
       </div>
@@ -32,7 +43,6 @@
     created: function () {
       socket.on('currentQueue', data =>
         this.orders = data.orders);
-        console.log(this.orders);
       },
 
     methods: {
@@ -50,14 +60,29 @@
   
 <style>
   #orderList {
+    font-family:'Times New Roman', Times, serif;
+    width: 25%;
     top:1em;
     left:1em;
+    
     position: absolute;
     z-index: 2;
     color:black;
     background: rgba(255,255,255, 0.5);
     padding: 1em;
   }
+#one_order{
+  border: 2pt, dotted, yellowgreen;
+  padding: 0.5em;
+  margin: 0.5em;
+
+}
+
+  #details{
+    font-style: italic;
+    font-size: 0.9em
+  }
+  
   #dots {
     position: relative;
     margin: 0;
@@ -66,7 +91,7 @@
     width:1920px;
     height: 1078px;
     cursor: crosshair;
-    background-image: url('/Users/tessa/Desktop/VScode/1MD031-lab-2026/pictures/polacks.jpg');
+    background-image: url('pictures/polacks.jpg');
   }
   
   #dots div {
